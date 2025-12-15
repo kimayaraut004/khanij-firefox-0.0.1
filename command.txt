@@ -1,0 +1,18 @@
+sudo rm -rf /opt/firefox-esr
+sudo rm /usr/local/bin/geckodriver
+
+pip freeze > requirements.txt
+
+pip download -r requirements.txt -d wh_file/
+
+pip install --no-index --find-links=wh_file -r requirements.txt
+
+chmod +x install_firefox.sh
+sudo ./install_firefox.sh
+
+firefox-esr --version
+firefox --version
+geckodriver --version
+
+bash script.sh
+
